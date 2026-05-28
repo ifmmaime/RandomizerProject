@@ -42,6 +42,8 @@ namespace BabayanRandomizer.ViewModels
         public ICommand RemoveOptionCommand { get; }
         public ICommand PickRandomCommand { get; }
         public ICommand ClearAllCommand { get; }
+        public ICommand SaveOptionsCommand { get; }
+        public ICommand LoadOptionsCommand { get; }
 
         public MainViewModel()
         {
@@ -57,6 +59,8 @@ namespace BabayanRandomizer.ViewModels
             RemoveOptionCommand = new RelayCommand(RemoveOption);
             PickRandomCommand = new RelayCommand(PickRandom);
             ClearAllCommand = new RelayCommand(ClearAll);
+            SaveOptionsCommand = new RelayCommand(SaveOptions);
+            LoadOptionsCommand = new RelayCommand(LoadOptions);
 
             // Начальные данные
             _list.Add(new Option("Пицца"));
@@ -99,11 +103,16 @@ namespace BabayanRandomizer.ViewModels
             command.Execute();
         }
 
-        private void PickRandom()
+        private async void PickRandom()
         {
+            ResultText = "Выбираем случайный вариант... 🤔";
+            
+            // Простейшая симуляция асинхронного процесса (например, обращение к БД или сети)
+            await System.Threading.Tasks.Task.Delay(1000);
+
             var command = new PickRandomCommand(_service, _list, result =>
             {
-                ResultText = $"Результат: {result.Message}";
+                ResultText = $"Результат: {result.Message} 🎉";
             });
             command.Execute();
         }
@@ -113,6 +122,50 @@ namespace BabayanRandomizer.ViewModels
             var command = new ClearOptionsCommand(_list);
             command.Execute();
             ResultText = "Результат: —";
+        }
+
+        private async void SaveOptions()
+        {
+            ResultText = "Сохранение вариантов... 💾";
+            try
+            {
+                var lines = _list.GetAll().Select(o => o.Text).ToArray();
+                await System.IO.File.WriteAllLinesAsync("options.txt", lines);
+                ResultText = "Варианты успешно сохранены в options.txt! 💾";
+            }
+            catch (System.Exception ex)
+            {
+                ResultText = $"Ошибка сохранения: {ex.Message} ❌";
+            }
+        }
+
+        private async void LoadOptions()
+        {
+            ResultText = "Загрузка вариантов... 📂";
+            try
+            {
+                if (System.IO.File.Exists("options.txt"))
+                {
+                    var lines = await System.IO.File.ReadAllLinesAsync("options.txt");
+                    _list.ClearAll();
+                    foreach (var line in lines)
+                    {
+                        if (!string.IsNullOrWhiteSpace(line))
+                        {
+                            _list.Add(new Option(line.Trim()));
+                        }
+                    }
+                    ResultText = "Варианты успешно загружены из options.txt! 📂";
+                }
+                else
+                {
+                    ResultText = "Файл options.txt не найден! ❌";
+                }
+            }
+            catch (System.Exception ex)
+            {
+                ResultText = $"Ошибка загрузки: {ex.Message} ❌";
+            }
         }
     }
 }

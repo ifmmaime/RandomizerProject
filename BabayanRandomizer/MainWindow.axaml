@@ -32,6 +32,11 @@
             <Button Content="Очистить всё"       Command="{Binding ClearAllCommand}"     Margin="8,0,0,0" />
         </StackPanel>
 
+        <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+            <Button Content="Сохранить варианты" Command="{Binding SaveOptionsCommand}" />
+            <Button Content="Загрузить варианты" Command="{Binding LoadOptionsCommand}" Margin="8,0,0,0" />
+        </StackPanel>
+
         <TextBlock x:Name="ResultLabel"
                    Text="{Binding ResultText}"
                    Margin="0,12,0,0" />
