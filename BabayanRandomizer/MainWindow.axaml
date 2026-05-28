@@ -1,6 +1,8 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:BabayanRandomizer.ViewModels"
         x:Class="BabayanRandomizer.MainWindow"
+        x:DataType="vm:MainViewModel"
         Title="Рандомайзер"
         Width="480" Height="480"
         WindowStartupLocation="CenterScreen">
@@ -9,30 +11,36 @@
 
         <TextBlock Text="Варианты:" Margin="0,0,0,5" />
 
-        <ListBox x:Name="OptionsList" Height="150" />
+        <ListBox x:Name="OptionsList"
+                 ItemsSource="{Binding Options}"
+                 SelectedIndex="{Binding SelectedOptionIndex}"
+                 Height="150" />
 
         <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
             <TextBox x:Name="InputField"
+                     Text="{Binding InputText, Mode=TwoWay}"
                      Width="310"
                      Watermark="Введите вариант..." />
             <Button Content="Добавить"
-                    Click="AddOption"
+                    Command="{Binding AddOptionCommand}"
                     Margin="8,0,0,0" />
         </StackPanel>
 
         <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
-            <Button Content="Удалить выбранный" Click="RemoveOption" />
-            <Button Content="Случайный выбор"   Click="PickRandom"   Margin="8,0,0,0" />
-            <Button Content="Очистить всё"       Click="ClearAll"     Margin="8,0,0,0" />
+            <Button Content="Удалить выбранный" Command="{Binding RemoveOptionCommand}" />
+            <Button Content="Случайный выбор"   Command="{Binding PickRandomCommand}"   Margin="8,0,0,0" />
+            <Button Content="Очистить всё"       Command="{Binding ClearAllCommand}"     Margin="8,0,0,0" />
         </StackPanel>
 
         <TextBlock x:Name="ResultLabel"
-                   Text="Результат: —"
+                   Text="{Binding ResultText}"
                    Margin="0,12,0,0" />
 
         <TextBlock Text="История:" Margin="0,12,0,5" />
 
-        <ListBox x:Name="HistoryList" Height="120" />
+        <ListBox x:Name="HistoryList"
+                 ItemsSource="{Binding History}"
+                 Height="120" />
 
     </StackPanel>
 
