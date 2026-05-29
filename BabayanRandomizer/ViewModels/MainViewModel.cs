@@ -57,10 +57,10 @@ namespace BabayanRandomizer.ViewModels
 
             AddOptionCommand = new RelayCommand(AddOption);
             RemoveOptionCommand = new RelayCommand(RemoveOption);
-            PickRandomCommand = new RelayCommand(PickRandom);
+            PickRandomCommand = new AsyncRelayCommand(PickRandom);
             ClearAllCommand = new RelayCommand(ClearAll);
-            SaveOptionsCommand = new RelayCommand(SaveOptions);
-            LoadOptionsCommand = new RelayCommand(LoadOptions);
+            SaveOptionsCommand = new AsyncRelayCommand(SaveOptions);
+            LoadOptionsCommand = new AsyncRelayCommand(LoadOptions);
 
             // Начальные данные
             _list.Add(new Option("Пицца"));
@@ -103,7 +103,7 @@ namespace BabayanRandomizer.ViewModels
             command.Execute();
         }
 
-        private async void PickRandom()
+        private async System.Threading.Tasks.Task PickRandom()
         {
             ResultText = "Выбираем случайный вариант... 🤔";
             
@@ -124,7 +124,7 @@ namespace BabayanRandomizer.ViewModels
             ResultText = "Результат: —";
         }
 
-        private async void SaveOptions()
+        private async System.Threading.Tasks.Task SaveOptions()
         {
             ResultText = "Сохранение вариантов... 💾";
             try
@@ -139,7 +139,7 @@ namespace BabayanRandomizer.ViewModels
             }
         }
 
-        private async void LoadOptions()
+        private async System.Threading.Tasks.Task LoadOptions()
         {
             ResultText = "Загрузка вариантов... 📂";
             try
