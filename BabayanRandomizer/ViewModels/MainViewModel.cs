@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Input;
 using BabayanRandomizer.Commands;
 using BabayanRandomizer.Interfejsy;
@@ -103,7 +104,7 @@ namespace BabayanRandomizer.ViewModels
             command.Execute();
         }
 
-        private async System.Threading.Tasks.Task PickRandom()
+        private async Task PickRandom()
         {
             ResultText = "Выбираем случайный вариант... 🤔";
             
@@ -124,7 +125,7 @@ namespace BabayanRandomizer.ViewModels
             ResultText = "Результат: —";
         }
 
-        private async System.Threading.Tasks.Task SaveOptions()
+        private async Task SaveOptions()
         {
             ResultText = "Сохранение вариантов... 💾";
             try
@@ -139,7 +140,7 @@ namespace BabayanRandomizer.ViewModels
             }
         }
 
-        private async System.Threading.Tasks.Task LoadOptions()
+        private async Task LoadOptions()
         {
             ResultText = "Загрузка вариантов... 📂";
             try
